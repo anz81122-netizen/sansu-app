@@ -763,6 +763,9 @@
         font-size: 10px; font-weight: 800; color: var(--ink); line-height: 1.2;
       }
       .mini-course .mc-flag svg { width: 18px; height: 18px; }
+      /* スタート／ゴールの目印は記号ではなく実イラスト（コースマップと同じ絵）で出す */
+      .mini-course .mc-flag img { height: 36px; width: auto; display: block; }
+      .mini-course .mc-flag svg.shop-art { width: 36px; height: 32px; }
       .mini-course .mc-flag.start { left: 8px; }
       .mini-course .mc-flag.goal { right: 8px; color: var(--accent-dark); }
       .mini-course .mc-char {
@@ -1575,57 +1578,57 @@
             </thead>
             <tbody>
               <tr class="tgroup"><td colspan="3">くるま（ピット）のシール：ふつう 25種</td></tr>
-              <tr><td>えがお</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>はしる</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>かんがえる</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>びっくり</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>しょんぼり</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>ジャンプ</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>ピットイン</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>きゅうゆ</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>せんしゃ</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>ねむい</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>ハヤテ・とくいげ</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>ハヤテ・くやしい</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>リキ・とくいげ</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>リキ・くやしい</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>トロフィー</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>タイヤ</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>ハンドル</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>エンジン</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>ワイパー</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>ドリフト</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>ヘッドライト</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>マフラー</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>スピードメーター</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>エンジンキー</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>ブレーキ</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>えがお</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>はしる</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>かんがえる</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>びっくり</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>しょんぼり</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>ジャンプ</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>ピットイン</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>きゅうゆ</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>せんしゃ</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>ねむい</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>ハヤテ・とくいげ</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>ハヤテ・くやしい</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>リキ・とくいげ</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>リキ・くやしい</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>トロフィー</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>タイヤ</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>ハンドル</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>エンジン</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>ワイパー</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>ドリフト</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>ヘッドライト</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>マフラー</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>スピードメーター</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>エンジンキー</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>ブレーキ</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
               <tr class="tgroup"><td colspan="3">わんこ（ミルク）のシール：ふつう 25種</td></tr>
-              <tr><td>えがお</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>おでかけ</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>かんがえる</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>びっくり</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>しょんぼり</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>ジャンプ</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>おひるね</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>ケーキ</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>いちご</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>ミルク</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>チャイ・えがお</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>チャイ・びっくり</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>カフェ店員</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>ハート</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>ほし</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>パフェ</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>プリン</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>クッキー</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>こうちゃ</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>エプロン</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>ドーナツ</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>マカロン</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>パンケーキ</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>ゼリー</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
-              <tr><td>メロンパン</td><td>コースで 初めてすすむ マスの クリアで ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>えがお</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>おでかけ</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>かんがえる</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>びっくり</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>しょんぼり</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>ジャンプ</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>おひるね</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>ケーキ</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>いちご</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>ミルク</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>チャイ・えがお</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>チャイ・びっくり</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>カフェ店員</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>ハート</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>ほし</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>パフェ</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>プリン</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>クッキー</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>こうちゃ</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>エプロン</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>ドーナツ</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>マカロン</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>パンケーキ</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>ゼリー</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
+              <tr><td>メロンパン</td><td>コースで 初めてすすむ マスの クリアで、3回に1回くらい ランダム1枚</td><td><span class="pill have">実装ずみ</span></td></tr>
               <tr class="tgroup"><td colspan="3">とくべつシール（記録）：各テーマ 10種</td></tr>
               <tr><td>かんぺき シール</td><td>1ステージ（5問）を 1回も まちがえずに クリア</td><td><span class="pill have">実装ずみ</span></td></tr>
               <tr><td>スピード（車）／てきぱき（犬）シール</td><td>1ステージを 60秒以内に クリア（4問以上 正解）</td><td><span class="pill have">実装ずみ</span></td></tr>
@@ -1639,7 +1642,7 @@
               <tr><td>ほしあつめ シール</td><td>星を 100こ あつめる</td><td><span class="pill have">実装ずみ</span></td></tr>
             </tbody>
           </table>
-          <p class="small muted" style="margin:10px 2px 6px">ふつうのシールは、コースで 初めて すすむ マスに 進んだときに、そのテーマで まだ持っていないものから ランダムで 1枚だけ もらえます（同じものは 二重に出ません。同じマスの 再クリアでは もらえません）。各テーマ ふつう25種＋とくべつ10種＝35種なので、コンプリートには 複数のコースを すすめる 必要があります。星は ステージを クリアすると 1こ たまります（ごほうび券の 必要星数は そのまま）。とくべつシールは 条件を 満たした時点で その場で 付与されます。ごほうび券の星は 50刻みで 50〜1000こ まで 設定できます。</p>
+          <p class="small muted" style="margin:10px 2px 6px">ふつうのシールは、コースで 初めて すすむ マスに 進んだとき、3回に 1回くらいの かくりつ（約33%）で、そのテーマで まだ持っていないものから ランダムで 1枚 もらえます（同じものは 二重に出ません。同じマスの 再クリアでは もらえません。はずれた回は シールは 出ませんが、星は いつもどおり もらえます）。各テーマ ふつう25種＋とくべつ10種＝35種なので、コンプリートには 複数のコースを すすめる 必要があります。星は ステージを クリアすると 1こ たまります（ごほうび券の 必要星数は そのまま）。とくべつシールは 条件を 満たした時点で その場で 付与されます。ごほうび券の星は 50刻みで 50〜1000こ まで 設定できます。</p>
         </div>
 
         <h2 class="section-title">設定</h2>
@@ -2508,15 +2511,27 @@
       }
       function q(a, b, op, ans, rem) { return { a: a, b: b, op: op, ans: ans, rem: (rem == null ? null : rem) }; }
 
+      /* 難易度カーブ（2026-12 緩和）：レベル2・3が急に難しいという感想を受けて、
+         レベル間の段差を小さくした。考え方は全モード共通：
+         ・レベル2＝前のレベルの復習を混ぜつつ、新要素は「1けたの計算」の範囲だけ
+         ・レベル3＝数の範囲（桁）は広げるが、新しい計算の仕組み（2けた同士の
+           くりあがり／くりさがり、商の2けた化など）はまだ入れない
+         ・2けた同士の くりあがり／くりさがりは レベル4（従来どおり保証つき）で初登場。
+         つまり「数の拡大」と「仕組みの追加」が同じレベルで重ならないようにした */
       function genTasu(L) {
         var a, b;
         switch (L) {
           case 1: do { a = ri(1, 9); b = ri(1, 9); } while (a + b > 10); break;
           case 2:
-            if (Math.random() < 0.6) { a = ri(5, 9); b = ri(4, 9); if (a + b <= 10) b = 10 - a + ri(1, 3); }
-            else { a = ri(12, 19); b = ri(4, 9); if ((a % 10) + b <= 10) b = 10 - (a % 10) + ri(1, 3); }
+            var rt2 = Math.random();
+            if (rt2 < 0.3) { do { a = ri(2, 9); b = ri(1, 9); } while (a + b > 10); } /* レベル1の復習（くりあがりなし） */
+            else if (rt2 < 0.7) { a = ri(5, 9); b = ri(4, 9); if (a + b <= 10) b = 10 - a + ri(1, 3); } /* 1けた同士のくりあがり */
+            else { a = ri(12, 19); b = ri(4, 9); if ((a % 10) + b <= 10) b = 10 - (a % 10) + ri(1, 3); } /* 10台＋1けたのくりあがり */
             break;
-          case 3: a = ri(12, 89); b = ri(12, 89); break;
+          case 3:
+            if (Math.random() < 0.45) { a = ri(12, 59); b = ri(2, 9); } /* 2けた＋1けた：数は大きくなるが計算は1けた */
+            else { do { a = ri(12, 49); b = ri(11, 49); } while ((a % 10) + (b % 10) >= 10); } /* 2けた＋2けた・くりあがりなし（くりあがりはレベル4） */
+            break;
           case 4: do { a = ri(15, 99); b = ri(15, 99); } while ((a % 10) + (b % 10) < 10); break;
           case 5: a = ri(120, 899); b = ri(15, 99); break;
           case 6: a = ri(150, 899); b = ri(150, 899); break;
@@ -2530,10 +2545,15 @@
         switch (L) {
           case 1: a = ri(3, 10); b = ri(1, a - 1); break;
           case 2:
-            if (Math.random() < 0.6) { a = ri(11, 18); b = ri(a - 9, 9); if (b <= a - 10) b = a - 9; }
-            else { a = ri(21, 59); b = ri(5, 9); if ((a % 10) >= b) a = a - (a % 10) + ri(0, b - 1); }
+            var rh2 = Math.random();
+            if (rh2 < 0.3) { a = ri(12, 19); b = ri(1, a - 10); } /* くりさがりなしの復習（1の位から そのまま引ける） */
+            else if (rh2 < 0.7) { a = ri(11, 18); b = ri(a - 9, 9); if (b <= a - 10) b = a - 9; } /* 10台からの くりさがり */
+            else { a = ri(21, 59); b = ri(5, 9); if ((a % 10) >= b) a = a - (a % 10) + ri(0, b - 1); } /* 2けた−1けたの くりさがり */
             break;
-          case 3: a = ri(25, 99); b = ri(12, a - 5); break;
+          case 3:
+            if (Math.random() < 0.4) { a = ri(25, 79); b = ri(3, 9); } /* 2けた−1けた：数は大きくなるが計算は1けた */
+            else { do { a = ri(25, 79); b = ri(11, a - 11); } while ((b % 10) > (a % 10)); } /* 2けた−2けた・くりさがりなし（くりさがりはレベル4） */
+            break;
           case 4: do { a = ri(32, 99); b = ri(15, a - 5); } while ((a % 10) >= (b % 10)); break;
           case 5: a = ri(150, 899); b = ri(25, 99); break;
           case 6: a = ri(300, 999); b = ri(150, a - 50); break;
@@ -2546,8 +2566,14 @@
         var a, b;
         switch (L) {
           case 1: a = ri(1, 5); b = pick([1, 2, 5, 10]); break;
-          case 2: a = ri(2, 9); b = pick([2, 3, 4, 5]); break;
-          case 3: a = ri(2, 9); b = ri(2, 9); break;
+          case 2:
+            if (Math.random() < 0.5) { a = ri(2, 5); b = pick([2, 3, 4, 5]); } /* 小さい段が中心 */
+            else { a = ri(6, 9); b = pick([2, 3]); } /* 大きい段は ×2・×3 だけ */
+            break;
+          case 3:
+            a = ri(2, 9);
+            b = Math.random() < 0.5 ? ri(2, 5) : ri(2, 9); /* 九九フル範囲だが、半分は小さい段寄り */
+            break;
           case 4: a = ri(3, 9); b = ri(3, 9); break;
           case 5: a = ri(12, 49); b = ri(3, 9); break;
           case 6: a = ri(120, 499); b = ri(3, 9); break;
@@ -2560,8 +2586,14 @@
         var d, qt, rem = null, a;
         switch (L) {
           case 1: d = ri(2, 5); qt = ri(2, 5); a = d * qt; break;
-          case 2: d = ri(2, 9); qt = ri(2, 9); a = d * qt; break;
-          case 3: d = ri(3, 9); qt = ri(11, 19); a = d * qt; break;
+          case 2:
+            if (Math.random() < 0.6) { d = ri(2, 5); qt = ri(2, 9); } /* わる数は小さいまま、商だけ広げる */
+            else { d = ri(6, 9); qt = ri(2, 4); } /* 大きい数でわる時は 商は小さく */
+            a = d * qt; break;
+          case 3:
+            if (Math.random() < 0.45) { d = ri(3, 9); qt = ri(5, 9); a = d * qt; } /* 商1けたの仕上げ */
+            else { d = ri(2, 4); qt = ri(11, 16); a = d * qt; } /* 商2けたは 小さい数でわる時だけ */
+            break;
           case 4: d = ri(2, 5); qt = ri(3, 8); rem = ri(1, d - 1); a = d * qt + rem; break;
           case 5: d = ri(3, 9); qt = ri(4, 9); rem = ri(1, d - 1); a = d * qt + rem; break;
           case 6:
@@ -2835,6 +2867,18 @@
       /* ゲーム上部のミニコース：組み立ては1回だけ。あとはキャラの位置だけを
          transition で滑らかに動かす。車はライバルカーを抜き、犬はお店に立ち寄る */
       var mcMoveTimer = null;
+      /* ミニコースの スタート／つぎの目的地 の目印。コースマップと同じ実イラストで出す
+         （以前は旗の記号アイコンだけで「絵が入っていない」状態だった）。
+         絵がない場所は 建物シンボル → アイコン の順にフォールバックする */
+      function mcFlagHTML(cls, place, name) {
+        var sym = SHOP_SYMBOLS[place.icon];
+        var art = place.img
+          ? '<img src="' + place.img + '" alt="" width="' + place.imgW + '" height="' + place.imgH + '" />'
+          : sym
+            ? '<svg class="shop-art" aria-hidden="true"><use href="#' + sym + '"></use></svg>'
+            : ICONS[place.icon];
+        return '<div class="mc-flag ' + cls + '">' + art + "<span>" + name + "</span></div>";
+      }
       function shopStopHTML(id, left, place, isNext) {
         /* 画像の優先順位：生成イラスト（img）→ 建物SVGシンボル → アイコン。
            パンやさん・ミルクやさん・カフェ・ガソリンスタンドは img が無くても
@@ -2869,8 +2913,8 @@
             + shopStopHTML("mc-stop-2", "70%", places[pool[(prog + 4) % 10]], false);
         }
         el.innerHTML = '<div class="mc-road"></div><div class="mc-stripes" aria-hidden="true"></div>'
-          + '<div class="mc-flag start">' + ICONS.flag + "<span>" + fromName + "</span></div>"
-          + '<div class="mc-flag goal">' + ICONS.flag + "<span>" + toName + "</span></div>"
+          + mcFlagHTML("start", places[Math.min(prog, 11)], fromName)
+          + mcFlagHTML("goal", places[Math.min(prog + 1, 11)], toName)
           + stopsHtml
           + '<div class="mc-char no-anim" id="mc-char" style="left:9%">'
           + '<span class="mc-fx" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b><b></b></span>'
@@ -3223,12 +3267,31 @@
         game.attempts++;
         game.totalAttempts++;
         profile().streakNow = 0;
+        /* 連打対策：ステージ内で 累計3回 まちがえたら、そのステージは 最初から やり直し。
+           考えずに連打しても 進めないようにするための仕組み。コースのマス進行は
+           クリア時にしか 進まないので ここでは戻らないし、星・シールも
+           クリア時にしか つかない（現行仕様のまま） */
+        if (game.totalAttempts >= 3) { restartStageFromMisses(); return; }
         if (game.attempts >= 2) {
           revealAnswer();
         } else {
           showFeedback("try", "おしい！ もういちど かんがえてみよう", "ヒント：" + hintFor(game.current));
           if (soundOn && profile().id === "otouto") speak("おしい。ヒントを みて もういちど かんがえてみよう。");
         }
+      }
+      /* 累計3回の まちがいで ステージを やり直す。罰ではなく「もういちど チャレンジ」の
+         声かけにして、少し見せてから 同じモード・レベルのステージを 最初から始める。
+         間違い回数（totalAttempts／attempts）は startGame で リセットされる */
+      function restartStageFromMisses() {
+        game.resolved = true;
+        $("next-wrap").className = "next-wrap";
+        showFeedback("try", "3かい まちがえたから、もういちど はじめから チャレンジ！", "だいじょうぶ。ゆっくり かんがえて こたえようね。");
+        if (soundOn && profile().id === "otouto") speak("3かい まちがえたから、もういちど はじめから チャレンジしよう。");
+        var g = game, mode = game.mode, level = game.level;
+        setTimeout(function () {
+          /* 待ち時間のあいだに ホーム等へ 移動していたら やり直しは しない */
+          if (game === g && $("screen-game").classList.contains("active")) startGame(mode, level);
+        }, 2800);
       }
       function revealAnswer() {
         var quest = game.current;
@@ -3368,8 +3431,9 @@
           if (game.newSpecials.indexOf(s) === -1) game.newSpecials.push(s);
         });
         /* ふつうシール：そのコースで 初めて すすむ マスに 進んだときだけ、
-           そのテーマの 未入手分から ランダムで 1枚だけ（重複なし）。
-           同じマスの 再クリアでは シールは 出ない */
+           約33%（3回に1回）の抽選に 当たれば、そのテーマの 未入手分から
+           ランダムで 1枚だけ（重複なし）。はずれたら シールは 出ない（星は通常どおり）。
+           同じマスの 再クリアでは 抽選自体が 行われない */
         /* 「初めて進むマス」の判定は courseMax（そのコースで進んだ一番先のマス）基準。
            ゴール後に「さいしょから」遊び直しても、前に進んだ所までは初回扱いにしない */
         var newProg = p.course[key] || 0;
@@ -3380,7 +3444,7 @@
         var set = STICKERS[p.theme];
         var unowned = set.filter(function (s) { return !ownsSticker(p, s); });
         game.newSticker = null;
-        if (unowned.length > 0 && advanced) {
+        if (unowned.length > 0 && advanced && Math.random() < 1 / 3) {
           game.newSticker = pick(unowned);
           p.stickers.push(game.newSticker.id);
         }
