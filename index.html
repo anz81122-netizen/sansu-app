@@ -2035,14 +2035,14 @@
         ane: {
           id: "ane", name: "おねえちゃん", theme: "cafe",
           stars: 0, stickers: [], special: [], goalStickers: [], course: {}, courseMax: {}, bestStageMs: null, streakNow: 0,
-          perfectCount: 0, bestStreak: 0, maxStars: 0,
+          perfectCount: 0, bestStreak: 0, maxStars: 0, recentQ: {},
           stats: freshStats(),
           selMode: "wari", selLevel: 6, sessionsPlayed: 0
         },
         otouto: {
           id: "otouto", name: "おとうと", theme: "car",
           stars: 0, stickers: [], special: [], goalStickers: [], course: {}, courseMax: {}, bestStageMs: null, streakNow: 0,
-          perfectCount: 0, bestStreak: 0, maxStars: 0,
+          perfectCount: 0, bestStreak: 0, maxStars: 0, recentQ: {},
           stats: freshStats(),
           selMode: "tasu", selLevel: 1, sessionsPlayed: 0
         }
@@ -2097,7 +2097,7 @@
         try { data = JSON.parse(localStorage.getItem(SAVE_KEY) || "null"); } catch (e) { data = null; }
         if (!data) return;
         var keys = ["name", "theme", "stars", "stickers", "special", "goalStickers", "course", "courseMax",
-          "bestStageMs", "streakNow", "perfectCount", "bestStreak", "maxStars", "stats",
+          "bestStageMs", "streakNow", "perfectCount", "bestStreak", "maxStars", "stats", "recentQ",
           "selMode", "selLevel", "sessionsPlayed"];
         ["ane", "otouto"].forEach(function (id) {
           var sp = data.profiles && data.profiles[id];
@@ -2108,6 +2108,7 @@
           /* 旧セーブには courseMax（そのコースで進んだ一番先のマス）が無いので、
              今の進み具合から補う（シールの「初めて進むマス」判定が壊れないように） */
           var pr = profiles[id];
+          if (!pr.recentQ || typeof pr.recentQ !== "object") pr.recentQ = {}; /* 旧セーブには無いので空で補う */
           if (!pr.courseMax) pr.courseMax = {};
           for (var ck in pr.course) {
             if (pr.courseMax[ck] === undefined) pr.courseMax[ck] = pr.course[ck];
@@ -2511,6 +2512,25 @@
       }
       function q(a, b, op, ans, rem) { return { a: a, b: b, op: op, ans: ans, rem: (rem == null ? null : rem) }; }
 
+      /* 低レベルの問題プール一覧。数字を引いてから条件で弾く方式だと、
+         組み合わせの多い数字ばかり選ばれて偏る（例：たしざんLv1で「1」が
+         「9」の約9倍出る）ので、作れる組み合わせを全部並べて均等に選ぶ。
+         たしざんは入れ替え（3＋5 と 5＋3）を1通りとして数え、向きは後で半々に振る */
+      function makePairs(amin, amax, ok) {
+        var list = [];
+        for (var x = amin; x <= amax; x++) for (var y = 1; y <= amax; y++) if (ok(x, y)) list.push([x, y]);
+        return list;
+      }
+      var TASU1_PAIRS = makePairs(1, 9, function (x, y) { return y >= x && x + y <= 10; });
+      var TASU2R_PAIRS = makePairs(2, 9, function (x, y) { return y >= x && x + y <= 10; });
+      var HIKU1_PAIRS = makePairs(3, 10, function (x, y) { return y < x; });
+      var HIKU2R_PAIRS = makePairs(12, 19, function (x, y) { return y <= x - 10; });
+      function pickPair(list, swapOk) {
+        var pr = pick(list), a = pr[0], b = pr[1];
+        if (swapOk && Math.random() < 0.5) { var t = a; a = b; b = t; }
+        return [a, b];
+      }
+
       /* 難易度カーブ（2026-12 緩和）：レベル2・3が急に難しいという感想を受けて、
          レベル間の段差を小さくした。考え方は全モード共通：
          ・レベル2＝前のレベルの復習を混ぜつつ、新要素は「1けたの計算」の範囲だけ
@@ -2521,10 +2541,12 @@
       function genTasu(L) {
         var a, b;
         switch (L) {
-          case 1: do { a = ri(1, 9); b = ri(1, 9); } while (a + b > 10); break;
+          case 1:
+            var tp1 = pickPair(TASU1_PAIRS, true); a = tp1[0]; b = tp1[1];
+            break;
           case 2:
             var rt2 = Math.random();
-            if (rt2 < 0.3) { do { a = ri(2, 9); b = ri(1, 9); } while (a + b > 10); } /* レベル1の復習（くりあがりなし） */
+            if (rt2 < 0.3) { var tp2 = pickPair(TASU2R_PAIRS, true); a = tp2[0]; b = tp2[1]; } /* レベル1の復習（くりあがりなし）もプールから均等に */
             else if (rt2 < 0.7) { a = ri(5, 9); b = ri(4, 9); if (a + b <= 10) b = 10 - a + ri(1, 3); } /* 1けた同士のくりあがり */
             else { a = ri(12, 19); b = ri(4, 9); if ((a % 10) + b <= 10) b = 10 - (a % 10) + ri(1, 3); } /* 10台＋1けたのくりあがり */
             break;
@@ -2543,10 +2565,12 @@
       function genHiku(L) {
         var a, b;
         switch (L) {
-          case 1: a = ri(3, 10); b = ri(1, a - 1); break;
+          case 1:
+            var hp1 = pickPair(HIKU1_PAIRS, false); a = hp1[0]; b = hp1[1];
+            break;
           case 2:
             var rh2 = Math.random();
-            if (rh2 < 0.3) { a = ri(12, 19); b = ri(1, a - 10); } /* くりさがりなしの復習（1の位から そのまま引ける） */
+            if (rh2 < 0.3) { var hp2 = pickPair(HIKU2R_PAIRS, false); a = hp2[0]; b = hp2[1]; } /* くりさがりなしの復習（1の位から そのまま引ける）もプールから均等に */
             else if (rh2 < 0.7) { a = ri(11, 18); b = ri(a - 9, 9); if (b <= a - 10) b = a - 9; } /* 10台からの くりさがり */
             else { a = ri(21, 59); b = ri(5, 9); if ((a % 10) >= b) a = a - (a % 10) + ri(0, b - 1); } /* 2けた−1けたの くりさがり */
             break;
@@ -2641,14 +2665,18 @@
         return genTasu(L);
       }
       /* ================= 出題の重複防止 =================
-         1ステージ（5問）の中で 同じ問題を 繰り返さないための仕組み。
+         「同じ問題・同じ答えが よく出る」という感想を受けての仕組み（全モード共通）。
          ・たし算・かけ算は 入れ替え（4×2 と 2×4、3＋5 と 5＋3）も「同じ問題」として扱う
          ・ひき算・わり算は 順序に意味があるので、完全一致だけを 重複とする
-         ・直前の問題と 数字の組が同じもの（符号違いも含む）や、
-           答えが 3問つづけて 同じになる候補は、候補が尽きない範囲で避ける
-         ・レベル範囲が狭くて候補が尽きた場合は、重複を許して前に進む（無限ループ防止） */
-      var qUsed = {}, qPrevPair = "", qAnsTail = [];
-      function resetQuestionHistory() { qUsed = {}; qPrevPair = ""; qAnsTail = []; }
+         ・ステージ内では 同じ問題を出さない。同じ答えは 2問までで、連続では出さない
+         ・ステージをまたいでも、モード×レベルごとに 直近20問を 保存データに保持し、
+           それと重なる問題は 出し直す（遊ぶたびに 問題が偏って見えるのを防ぐ）
+         ・候補を最大40回引き、違反の軽い順に点数をつけて 一番ましな候補を採用する。
+           低レベルなど プールが小さい所では、ルールを全部は守れない場合があるので、
+           その時は「ステージ内の同じ問題」だけは死守して、他は緩めて前に進む */
+      var RECENT_Q_MAX = 20;
+      var qUsed = {}, qPrevPair = "", qAnsList = [];
+      function resetQuestionHistory() { qUsed = {}; qPrevPair = ""; qAnsList = []; }
       function questionKey(quest) {
         var x = quest.a, y = quest.b, t;
         if ((quest.op === "+" || quest.op === "×") && y < x) { t = x; x = y; y = t; }
@@ -2657,20 +2685,43 @@
       function questionPair(quest) {
         return quest.a <= quest.b ? quest.a + "," + quest.b : quest.b + "," + quest.a;
       }
+      function recentQList(mode, L) {
+        var p = profile();
+        if (!p.recentQ || typeof p.recentQ !== "object") p.recentQ = {};
+        var k = mode + ":" + L;
+        if (!Array.isArray(p.recentQ[k])) p.recentQ[k] = [];
+        return p.recentQ[k];
+      }
       function genQuestionFresh(mode, L) {
-        var quest = null;
-        for (var i = 0; i < 14; i++) {
-          quest = genQuestion(mode, L);
-          if (qUsed[questionKey(quest)]) continue;               /* 同じ問題（入れ替え含む）は出さない */
-          if (questionPair(quest) === qPrevPair) continue;        /* 直前と数字の組が同じものは避ける */
-          var n = qAnsTail.length;
-          if (n >= 2 && qAnsTail[n - 1] === quest.ans && qAnsTail[n - 2] === quest.ans) continue; /* 答え3連続を避ける */
-          break;
+        var recent = recentQList(mode, L);
+        var recentPos = {};
+        recent.forEach(function (k, idx) { recentPos[k] = idx; });
+        var best = null, bestScore = Infinity;
+        for (var i = 0; i < 40; i++) {
+          var cand = genQuestion(mode, L);
+          var key = questionKey(cand);
+          var score = 0;
+          if (qUsed[key]) score += 100;                 /* ステージ内の同じ問題（最優先で避ける） */
+          if (qAnsList.length && qAnsList[qAnsList.length - 1] === cand.ans) score += 30; /* 同じ答えの連続 */
+          var ansCount = 0, j;
+          for (j = 0; j < qAnsList.length; j++) if (qAnsList[j] === cand.ans) ansCount++;
+          if (ansCount >= 2) score += 25;               /* 同じ答えはステージ内で2問まで */
+          if (recentPos[key] !== undefined)             /* 直近20問（ステージ跨ぎ）と重なる問題。
+             プールが20問未満のレベル（かけざん・わりざんLv1など）では全部が直近に
+             入ってしまうので、出たのが古いものほど軽くし、繰り返すなら一番昔のを選ぶ */
+            score += 5 + Math.round(10 * (recentPos[key] + 1) / recent.length);
+          if (questionPair(cand) === qPrevPair) score += 5; /* 直前と数字の組が同じ */
+          if (score < bestScore) { best = cand; bestScore = score; }
+          if (score === 0) break;
         }
-        qUsed[questionKey(quest)] = true;
-        qPrevPair = questionPair(quest);
-        qAnsTail.push(quest.ans);
-        return quest;
+        var bkey = questionKey(best);
+        qUsed[bkey] = true;
+        qPrevPair = questionPair(best);
+        qAnsList.push(best.ans);
+        recent.push(bkey);
+        while (recent.length > RECENT_Q_MAX) recent.shift();
+        saveState();
+        return best;
       }
       function opWord(op) {
         return { "+": "たす", "−": "ひく", "×": "かける", "÷": "わる" }[op] || "";
